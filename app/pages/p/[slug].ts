@@ -1,22 +1,19 @@
-import { useData, useHead, useSeoMeta } from "@hamur/adapter-html"
+import { useAsyncData, useHead, useRoute, useSeoMeta } from "@hamur/adapter-html"
+import { getProject } from "#server"
 import { escapeHtml } from "../../../lib/html.ts"
 import { ICONS } from "../../../lib/shell.ts"
-import { eyebrow, placeholder, type SideLink, sideFrame } from "../../../lib/views.ts"
-import {
-  deployCode,
-  deployLabel,
-  libraryLabel,
-  longDate,
-  type Project,
-  stackLabel,
-  usesLabels,
-} from "../../../shared/project.ts"
+import { eyebrow, placeholder, sideFrame } from "../../../lib/views.ts"
+import { deployCode, deployLabel, libraryLabel, longDate, stackLabel, usesLabels } from "../../../shared/project.ts"
 
 const row = (term: string, value: string, mono = false) =>
   `<div><dt>${term}</dt><dd${mono ? ` class="sc-mono"` : ""}>${value}</dd></div>`
 
 export default function ProjectPage(): string {
-  const { project, projects } = useData<{ project: Project; projects: SideLink[] }>()
+  const slug = String(useRoute().params.slug)
+  const { data, error } = useAsyncData(getProject, () => ({ slug }))
+  if (error) throw error
+  if (!data) return ""
+  const { project, projects } = data
   useHead({ title: project.name })
   useSeoMeta({
     description: project.description,

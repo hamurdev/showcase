@@ -1,4 +1,5 @@
-import { Link, useData, useRoute, useSeoMeta } from "@hamur/adapter-html"
+import { Link, useAsyncData, useRoute, useSeoMeta } from "@hamur/adapter-html"
+import { listProjects } from "#server"
 import { DESCRIPTION, SOCIAL, SPONSOR } from "../../lib/brand.ts"
 import { escapeHtml } from "../../lib/html.ts"
 import {
@@ -196,9 +197,10 @@ function sponsorsSection(): string {
 const footer = `<footer class="sc-footer"><span>MIT licensed. Entries are written and kept by their authors.</span><span class="sc-footer-links"><a href="${SERVER_URL}/roadmap">Roadmap</a><a href="#sponsors">Sponsors</a><a href="${GITHUB_URL}" rel="noreferrer">GitHub</a><a href="${DISCORD_URL}" rel="noreferrer">Discord</a><a href="${SOCIAL.x.url}" rel="noreferrer">X</a><a href="${SOCIAL.bluesky.url}" rel="noreferrer">Bluesky</a></span></footer>`
 
 export default function Home(): string {
-  const list = useData<ProjectList>()
+  const { data: list } = useAsyncData(listProjects)
   const filters = filtersOf(useRoute().query)
   useSeoMeta({ ogTitle: "Built with Hamur", ogDescription: DESCRIPTION, twitterCard: "summary" })
+  if (!list) return ""
   return `${header(filters)}
 <main id="main" tabindex="-1" class="sc-main">
 ${hero(featuredOf(list.projects))}

@@ -2,7 +2,7 @@ import { useAsyncData, useHead, useRoute, useSeoMeta } from "@hamur/adapter-html
 import { getProject } from "#server"
 import { escapeHtml } from "../../../lib/html.ts"
 import { ICONS } from "../../../lib/shell.ts"
-import { eyebrow, placeholder, sideFrame } from "../../../lib/views.ts"
+import { eyebrow, IMAGE_SIZES, imageTag, placeholder, sideFrame } from "../../../lib/views.ts"
 import { deployCode, deployLabel, libraryLabel, longDate, stackLabel, usesLabels } from "../../../shared/project.ts"
 
 const row = (term: string, value: string, mono = false) =>
@@ -20,14 +20,17 @@ export default function ProjectPage(): string {
     ogTitle: project.name,
     ogDescription: project.description,
     ...(project.image
-      ? { ogImage: { url: project.image.src, alt: project.image.alt }, twitterCard: "summary_large_image" }
+      ? {
+          ogImage: { url: project.image.original ?? project.image.src, alt: project.image.alt },
+          twitterCard: "summary_large_image",
+        }
       : { twitterCard: "summary" }),
   })
 
   const stack = stackLabel(project)
   const deploy = deployCode(project)
   const shot = project.image
-    ? `<div class="sc-shot"><img src="${escapeHtml(project.image.src)}" alt="${escapeHtml(project.image.alt)}" decoding="async" referrerpolicy="no-referrer"></div>`
+    ? `<div class="sc-shot">${imageTag(project.image, IMAGE_SIZES.shot)}</div>`
     : `<div class="sc-shot sc-shot-empty">${placeholder()}<span class="sc-shot-note">no screenshot in the comment yet</span></div>`
 
   const body = `${eyebrow([...usesLabels(project), libraryLabel(project.library), ...(project.deploy ? [deployLabel(project.deploy)] : [])])}

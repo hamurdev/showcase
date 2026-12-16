@@ -32,6 +32,16 @@ export type Use = Exclude<Kind, "all">
 /** The libraries with a Hamur adapter; the others are used through Hamur UI alone. */
 const ADAPTERS: readonly Library[] = ["react", "vue", "svelte", "solid", "preact", "html"]
 
+/** `src` and `alt` as the comment gives them; the build adds the WebP files (`srcset`, `width`, `height`) and keeps the first address in `original`. */
+export interface ProjectImage {
+  src: string
+  alt: string
+  srcset?: string
+  width?: number
+  height?: number
+  original?: string
+}
+
 export interface Project {
   slug: string
   name: string
@@ -42,7 +52,7 @@ export interface Project {
   uses: Use[]
   library: Library
   deploy?: Deploy
-  image?: { src: string; alt: string }
+  image?: ProjectImage
   author: string
   commentUrl: string
   createdAt: string

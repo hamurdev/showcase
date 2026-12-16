@@ -1,5 +1,5 @@
 import { Link } from "@hamur/adapter-html"
-import { deployLabel, type Project, searchText, stackLabel } from "../shared/project.ts"
+import { deployLabel, type Project, type ProjectImage, searchText, stackLabel } from "../shared/project.ts"
 import { escapeHtml } from "./html.ts"
 import { controls, DISCORD_URL, ICONS, logoContent, SERVER_URL, UI_URL } from "./shell.ts"
 
@@ -10,9 +10,24 @@ export const dots = (small = false): string =>
 export const placeholder = (small = false): string =>
   `<div class="sc-skel${small ? " sc-skel-sm" : ""}" aria-hidden="true"><div class="sc-skel-a"></div><div class="sc-skel-b"></div><div class="sc-skel-row">${"<span></span>".repeat(6)}</div></div>`
 
+/** The `sizes` of each frame an image is shown in: its width at each breakpoint of the CSS in showcase-styles.ts, borders and padding taken off. The project page's frame is 16 by 10 and crops a wider screenshot, which then draws about 1.2 times wider than the frame. */
+export const IMAGE_SIZES = {
+  card: "(max-width: 640px) calc(100vw - 56px), (max-width: 747px) calc(100vw - 72px), (max-width: 1107px) calc((100vw - 116px) / 2), (max-width: 1327px) calc((100vw - 160px) / 3), 389px",
+  hero: "(max-width: 640px) calc(100vw - 34px), (max-width: 1035px) calc(100vw - 50px), (max-width: 1327px) calc(55.56vw - 58px), 680px",
+  shot: "(max-width: 819px) calc((100vw - 34px) * 1.2), (max-width: 1175px) calc((100vw - 298px) * 1.2), 1054px",
+}
+
+export function imageTag(image: ProjectImage, sizes: string, attributes = ""): string {
+  const files =
+    image.srcset && image.width && image.height
+      ? ` srcset="${escapeHtml(image.srcset)}" sizes="${escapeHtml(sizes)}" width="${image.width}" height="${image.height}"`
+      : ""
+  return `<img src="${escapeHtml(image.src)}"${files} alt="${escapeHtml(image.alt)}"${attributes} decoding="async">`
+}
+
 export function card(project: Project, hidden: boolean): string {
   const shot = project.image
-    ? `<img src="${escapeHtml(project.image.src)}" alt="${escapeHtml(project.image.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+    ? imageTag(project.image, IMAGE_SIZES.card, ` loading="lazy"`)
     : `<div class="sc-card-empty">${placeholder(true)}</div>`
   const tags = [stackLabel(project), project.deploy && deployLabel(project.deploy)]
     .filter(Boolean)
@@ -103,7 +118,7 @@ export function sideFrame(current: string, projects: SideLink[], body: string, w
   ].join("")
   return `<div class="sc-frame">
   <aside class="sc-side" aria-label="Site">
-    ${Link({ to: "/", class: "ds-logo", "aria-label": "Hamur showcase home", children: logoContent })}
+    ${Link({ to: "/", class: "ds-logo", children: logoContent })}
     <nav class="ds-nav sc-side-nav" aria-label="Showcase">${nav}</nav>
     <div class="sc-side-controls">${controls()}</div>
   </aside>

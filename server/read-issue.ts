@@ -49,7 +49,7 @@ async function isChecked(comment: IssueComment): Promise<boolean> {
   return reactions.some((reaction) => reaction.user?.login === MAINTAINER)
 }
 
-/** A Bun macro: it runs while the server bundle is built and its result is written into the bundle. */
+/** The checked projects of the issue; the build reads them once and writes them into the server bundle. */
 export async function readIssueProjects(): Promise<Project[]> {
   const parsed = (await issueComments()).flatMap((comment) => {
     const entry = parseComment(comment)

@@ -13,7 +13,7 @@ import {
   SERVER_URL,
 } from "../../lib/shell.ts"
 import { SPONSORS } from "../../lib/sponsors-data.ts"
-import { addCard, card, commentBlock, dots, EXAMPLE, placeholder } from "../../lib/views.ts"
+import { addCard, card, commentBlock, dots, EXAMPLE, IMAGE_SIZES, imageTag, placeholder } from "../../lib/views.ts"
 import {
   deployCode,
   featuredOf,
@@ -64,7 +64,7 @@ function header(q: Filters): string {
     q.lib ? `<input type="hidden" name="lib" value="${q.lib}">` : "",
   ].join("")
   return `<header class="sc-header"><div class="sc-header-in">
-  ${Link({ to: "/", class: "ds-logo sc-logo-bar", "aria-label": "Hamur showcase home", children: logoContent })}
+  ${Link({ to: "/", class: "ds-logo sc-logo-bar", children: logoContent })}
   ${productSwitch()}
   <span class="ds-grow"></span>
   <form class="sc-search" action="/" method="get" role="search">${ICONS.search}<label class="sr" for="sc-q">Search projects</label><input id="sc-q" type="search" name="q" value="${escapeHtml(q.q)}" placeholder="Search projects" autocomplete="off" spellcheck="false" data-search-input aria-keyshortcuts="Meta+K Control+K">${hidden}<kbd class="ds-kbd" aria-hidden="true">⌘K</kbd></form>
@@ -78,7 +78,7 @@ function hero(featured: Project | undefined): string {
     ? Link({
         to: `/p/${featured.slug}`,
         class: "sc-browser",
-        children: `<div class="sc-browser-bar">${dots()}<span class="sc-address"><span>${escapeHtml(featured.host)}</span></span><span class="sc-browser-end"></span></div><img src="${escapeHtml(featured.image!.src)}" alt="${escapeHtml(featured.image!.alt)}" decoding="async" fetchpriority="high" referrerpolicy="no-referrer">`,
+        children: `<div class="sc-browser-bar">${dots()}<span class="sc-address"><span>${escapeHtml(featured.host)}</span></span><span class="sc-browser-end"></span></div>${imageTag(featured.image!, IMAGE_SIZES.hero, ` fetchpriority="high"`)}`,
       })
     : Link({
         to: "/submit",

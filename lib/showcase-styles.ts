@@ -38,7 +38,7 @@ export const showcaseStyles = `
 .sc-address { flex: 1; min-width: 0; display: flex; justify-content: center; }
 .sc-address span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font: 12px var(--font-mono); color: var(--muted); }
 .sc-browser-end { width: 42px; flex: none; }
-.sc-browser img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; object-position: top; }
+.sc-browser img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; object-position: top; }
 .sc-browser-empty { aspect-ratio: 1200 / 630; display: grid; place-items: center; background: var(--subtle); }
 .sc-figcap { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 30px; font: 12px var(--font-mono); color: var(--muted); }
 .sc-figcap b { font-weight: 500; color: var(--fg); }
@@ -72,7 +72,7 @@ export const showcaseStyles = `
 .sc-card-frame { border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; overflow: hidden; background: var(--bg); }
 .sc-card-bar { display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 8px; border-bottom: 1px solid var(--line-soft); }
 .sc-card-host { min-width: 0; font: 10px var(--font-mono); color: var(--muted2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sc-card-frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+.sc-card-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
 .sc-card-empty { aspect-ratio: 16 / 9; display: grid; place-items: center; margin: 8px; border: 1px dashed var(--line-strong); border-radius: 6px; background: var(--subtle); }
 .sc-card-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
 .sc-card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

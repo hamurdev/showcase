@@ -54,7 +54,7 @@ function hrefOf({ kind, lib, q }: Filters): string {
 }
 
 const filterLink = (href: string, on: boolean, className: string, children: string) =>
-  `<a href="${escapeHtml(href)}"${className ? ` class="${className}"` : ""} data-filter data-hamur-scroll="false"${on ? ` aria-current="true"` : ""}>${children}</a>`
+  `<a href="${escapeHtml(href)}#projects"${className ? ` class="${className}"` : ""} data-filter${on ? ` aria-current="true"` : ""}>${children}</a>`
 
 const plural = (n: number) => `${n} ${n === 1 ? "project" : "projects"}`
 

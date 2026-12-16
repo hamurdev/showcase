@@ -1,8 +1,10 @@
-import { Outlet, useServerHead } from "@hamur/adapter-html"
+import { Outlet, useHead, useServerHead } from "@hamur/adapter-html"
+import showcase from "../../lib/page-script.ts?script"
 import { showcaseStyles } from "../../lib/showcase-styles.ts"
 import { styles } from "../../lib/styles.ts"
 
 export default function DefaultLayout(): string {
+  useHead({ script: [showcase] })
   useServerHead({
     style: [
       { innerHTML: styles, key: "docs" },

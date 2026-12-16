@@ -2,10 +2,11 @@ import seo from "@hamur/seo"
 import { defineConfig } from "hamur"
 import { DESCRIPTION } from "./lib/brand.ts"
 import { THEME_SCRIPT } from "./lib/theme.ts"
+import projectImages from "./modules/project-images.ts"
 
 export default defineConfig({
   framework: "html",
-  modules: [seo],
+  modules: [seo, projectImages],
   site: { url: "https://showcase.hamur.dev", name: "Hamur Showcase", description: DESCRIPTION, env: "production" },
   seo: {
     robots: { groups: [{ userAgent: "*", disallow: ["/*?", "/_sitemap/"] }] },

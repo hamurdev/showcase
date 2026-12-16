@@ -1,9 +1,9 @@
 import type { SitemapEntry } from "@hamur/seo"
 import { createError, defineHandler } from "hamur/server"
-import type { Project, ProjectList } from "../shared/project.ts"
-import { readIssueProjects } from "./read-issue.ts" with { type: "macro" }
+import data from "#hamur/projects.json"
+import type { ProjectList } from "../shared/project.ts"
 
-const projects = async (): Promise<Project[]> => await readIssueProjects()
+const projects = async () => data
 
 export const listProjects = defineHandler({
   method: "GET",

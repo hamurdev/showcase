@@ -15,6 +15,7 @@ export default defineConfig({
     cloudflare: { preset: "cloudflare" },
   },
   app: {
+    hydrate: "islands",
     head: {
       htmlAttrs: { lang: "en" },
       templateParams: { separator: "·" },

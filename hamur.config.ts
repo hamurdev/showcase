@@ -4,17 +4,16 @@ import { DESCRIPTION } from "./lib/brand.ts"
 import { THEME_SCRIPT } from "./lib/theme.ts"
 import projectImages from "./modules/project-images.ts"
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   framework: "html",
-  modules: [seo, projectImages],
+  use: [
+    seo({
+      robots: { groups: [{ userAgent: "*", disallow: ["/*?", "/_sitemap/"] }] },
+      sitemap: { sources: ["/_sitemap/projects"] },
+    }),
+    projectImages(),
+  ],
   site: { url: "https://showcase.hamur.dev", name: "Hamur Showcase", description: DESCRIPTION, env: "production" },
-  seo: {
-    robots: { groups: [{ userAgent: "*", disallow: ["/*?", "/_sitemap/"] }] },
-    sitemap: { sources: ["/_sitemap/projects"] },
-  },
-  $env: {
-    cloudflare: { preset: "cloudflare" },
-  },
   app: {
     hydrate: "islands",
     head: {
@@ -32,4 +31,5 @@ export default defineConfig({
       script: [{ innerHTML: THEME_SCRIPT, key: "theme" }],
     },
   },
-})
+  ...(mode === "cloudflare" ? { preset: "cloudflare" } : {}),
+}))

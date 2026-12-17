@@ -1,0 +1,7 @@
+[fmt]
+printWidth = 120
+tabWidth = 2
+useTabs = false
+semi = false
+singleQuote = false
+ignorePatterns = [".hamur/", ".output/", ".data/", ".wrangler/", "*.svg", "*.md"]

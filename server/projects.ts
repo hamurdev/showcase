@@ -26,8 +26,9 @@ export const projectSitemap = defineHandler({
   route: "/_sitemap/projects",
   method: "GET",
   async handler() {
-    return (await projects()).map(
-      (project): SitemapEntry => ({ loc: `/p/${project.slug}`, lastmod: project.updatedAt }),
-    )
+    return (await projects()).map((project): SitemapEntry => ({
+      loc: `/p/${project.slug}`,
+      lastmod: project.updatedAt,
+    }))
   },
 })

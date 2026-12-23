@@ -15,9 +15,9 @@
     "format:check": "bun fmt --check ."
   },
   "dependencies": {
-    "@hamur/adapter-html": "0.3.2",
-    "@hamur/seo": "0.3.2",
-    "hamur": "0.3.2"
+    "@hamur/adapter-html": "0.6.0",
+    "@hamur/seo": "0.6.0",
+    "hamur": "0.6.0"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
